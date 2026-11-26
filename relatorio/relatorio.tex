@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\setlist{itemsep=1pt, topsep=3pt, parsep=0pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Assistentes de IA no Aprendizado de Programação:\\
+Confiança e Dependência Percebidas por Estudantes de Computação}\\[4pt]
+\large Relatório final do survey}
+\author{Bernardo de Resende, Flávio de Souza, João Marcelo Carvalho,\\
+Luidi Cadete, Miguel Figueiredo\\[4pt]
+Medição e Experimentação em Engenharia de Software -- 2º/2026\\[2pt]
+\url{https://github.com/joaomarcelocpa/SurveyME}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}\small
+Todos os números vêm dos dados brutos do banco, lidos pelo mesmo código do painel (\texttt{dashboard/analysis.py}), em 25/11/2026. Os dados brutos não estão no repositório.
+\end{center}
+
+\section{Resumo}
+Foi aplicado um survey anônimo a estudantes de graduação em computação ou áreas afins que já usaram IA para estudar programação. Foram \textbf{46 respostas recebidas}, \textbf{44 válidas} e 2 descartadas (falha na pergunta de atenção). A amostra ficou \textbf{abaixo do mínimo de 50 válidas} fixado no protocolo.
+
+Resultados principais ($\alpha=0{,}05$, p ajustado por Holm):
+\begin{itemize}
+  \item \textbf{QP1:} sem associação detectável entre frequência de uso e confiança ($\rho=-0{,}06$; $p=0{,}690$; $p_{\text{Holm}}=1{,}000$).
+  \item \textbf{QP2:} sem diferença detectável na dependência entre períodos ($H=2{,}89$; $\varepsilon^2=0{,}067$; $p=0{,}236$; $p_{\text{Holm}}=0{,}708$). O grupo do 9º período em diante tem só 2 pessoas.
+  \item \textbf{QP3:} \textbf{não pôde ser testada}: só 1 pessoa usou IA para gerar código sem tirar dúvidas, contra 11 no grupo oposto.
+\end{itemize}
+Ausência de significância com $n=44$ \emph{não} é evidência de ausência de associação: a amostra tem pouco poder e a margem de erro de pior caso é de $\pm14{,}8$ p.p.
+
+\section{Objetivo e questões de pesquisa}
+\textbf{Objetivo (GQM).} \textbf{Analisar} o uso de assistentes de IA generativa nos estudos de programação \textbf{com o propósito de} caracterizar e investigar associações \textbf{com respeito à} confiança percebida em programar sem IA e à dependência percebida da ferramenta \textbf{do ponto de vista de} estudantes de graduação \textbf{no contexto de} cursos de computação e áreas afins de instituições brasileiras, no 2º semestre de 2026.
+\begin{itemize}
+  \item \textbf{QP1.} A frequência de uso de IA se associa à confiança em programar sem IA?
+  \item \textbf{QP2.} A dependência percebida varia entre estudantes de períodos diferentes do curso (início, meio, fim)?
+  \item \textbf{QP3.} Quem usa IA para gerar código (sem tirar dúvidas) difere, na confiança, de quem a usa para tirar dúvidas (sem gerar código)?
+\end{itemize}
+
+\section{Método}
+\subsection{População e amostragem}
+Amostragem \emph{não probabilística}, por conveniência e bola de neve, divulgada por WhatsApp. Meta de 60 respostas, mínimo de 50 válidas. Margem de erro (95\%, $p=0{,}5$): $e=1{,}96\sqrt{p(1-p)/n}$, $\approx\pm13{,}9$ p.p. com $n=50$. A margem é indicativa e não autoriza generalização.
+
+\subsection{Instrumento e rastreabilidade}
+Formulário web próprio (uma pergunta por tela), 20 itens, Likert de 5 pontos (1 = Discordo totalmente, 3 = Depende, 5 = Concordo totalmente), itens de confiança e dependência alternados. Fonte única: \texttt{questionnaire.json}.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l Y l l@{}}
+\toprule
+\textbf{Item} & \textbf{Conteúdo} & \textbf{Escala} & \textbf{Liga-se a}\\
+\midrule
+Q1, Q2 & Estudante da área; já usou IA para programar & Nominal & Filtro\\
+Q3 & Período (1º--4º / 5º--8º / 9º+) & Ordinal & QP2\\
+Q4, Q5 & Estágio/trabalho; tempo de programação & Nominal/Ordinal & Filtros\\
+Q6 & Frequência de uso de IA & Ordinal & QP1\\
+Q7 & Ferramentas usadas (múltipla) & Nominal & Descritivo\\
+Q8 & Política dos professores & Nominal & Descritivo\\
+Q9 & Usos da IA (múltipla) & Nominal & QP3\\
+Q10--Q13 & \textbf{Confiança} em programar sem IA & Ordinal & QP1, QP3\\
+Q14--Q17 & \textbf{Dependência} (Q17 invertido) & Ordinal & QP2\\
+Q18 & Pergunta de atenção (``Marque \emph{Discordo totalmente}'') & Nominal & Descarte\\
+Q19 & Efeito percebido no aprendizado & Ordinal & Descritivo\\
+Q20 & Como a IA mudou seu aprender (aberta) & Texto & Complemento\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Escores: confiança = média de Q10--Q13; dependência = média de Q14--Q17 com Q17 $\to 6-x$.
+
+\subsection{Pré-teste}
+Três estudantes de engenharia de software do 6º período (10/11/2026), cerca de 5 min de resposta. Mudanças: remoção da pergunta sobre tipo de instituição (não respondia a nenhuma QP e aumentava o risco de reidentificação) e inclusão de Q8 (política dos professores, para interpretar desejabilidade social). Esses dados não entram na amostra.
+
+\subsection{Critérios de descarte}
+Calculados na análise (nada é apagado): fora da população, incompleta, falha na atenção (Q18 $\neq 1$), tempo $<60$ s, duplicada (idêntica em até 10 min). Quase-duplicatas só são sinalizadas.
+
+\subsection{Análise estatística}
+Escalas ordinais: testes não paramétricos. QP1: Spearman ($\rho$; IC 95\% por \emph{bootstrap}). QP2: Kruskal-Wallis ($\varepsilon^2$) com \emph{post hoc} de Dunn. QP3: Mann-Whitney ($r$ bisserial por postos) entre grupos exclusivos de Q9. Correção de Holm sobre as três QPs e os \emph{post hoc}. Confiabilidade: $\alpha$ de Cronbach (aceitável $\ge0{,}70$). Conclusões descrevem associações, nunca causalidade.
+
+\subsection{Ética e LGPD}
+Termo de consentimento antes do questionário; nenhum dado pessoal direto; IP e \emph{user-agent} não gravados; perfil em faixas; tabela imutável; painel com usuário somente leitura; dados brutos fora do GitHub, mantidos até 31/12/2026.
+
+\section{Coleta e perfil da amostra}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule Recebidas & 46\\ Válidas & 44\\ Descartadas & 2\\ \bottomrule\end{tabular}
+\end{center}
+\textbf{Descartes:} 2 por falha na pergunta de atenção. Nenhum por tempo (mínimo 70 s; mediana 160 s $\approx$ 2,7 min), incompletude, população ou duplicidade; nenhuma quase-duplicata sinalizada.
+
+\textbf{Período real:} primeira resposta em 16/11/2026 (18:52), última em 25/11/2026 (17:19). Por dia: 16/11 (2), 18/11 (16), 19/11 (16), 23/11 (8), 25/11 (4). O monitoramento acusou 3 rajadas de 5 ou mais respostas em 5 min (18/11 e 19/11), compatíveis com compartilhamento em grupos; não foram descartadas.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Variável (44 válidas)} & \textbf{Distribuição}\\
+\midrule
+Período (Q3) & 1º--4º: 22 (50\%); 5º--8º: 20 (45\%); 9º+: 2 (5\%)\\
+Estágio/trabalho (Q4) & Sim 27 (61\%); Não 17 (39\%)\\
+Tempo programando (Q5) & 3--5 anos: 18; 1--2: 11; $<1$: 9; $>5$: 6\\
+Frequência de uso (Q6) & Diária 23; quase diária 13; semanal 4; mensal 3; raramente 1\\
+Política dos professores (Q8) & Com restrições 21; varia 15; incentivam 6; não permitem 2\\
+Ferramentas (Q7) & Claude 35; ChatGPT 34; Gemini 24; Copilot 9; outra 11\\
+Usos (Q9) & Dúvidas 40; corrigir erros 40; gerar código 30; gerar testes 26; outro 11\\
+Efeito percebido (Q19) & Ajudou muito 26; ajudou pouco 8; atrapalhou pouco 8; atrapalhou muito 1; indiferente 1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A amostra é de uso intenso (82\% usam IA diariamente ou quase) e concentrada até o 8º período.
+
+\section{Resultados}
+\subsection{Itens Likert}
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Item & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Q10 & 3 & 7 & 12 & 15 & 7\\
+Q11 & 6 & 6 & 12 & 11 & 9\\
+Q12 & 3 & 5 & 10 & 16 & 10\\
+Q13 & 4 & 5 & 11 & 17 & 7\\
+Q14 & 4 & 9 & 18 & 10 & 3\\
+Q15 & 4 & 6 & 12 & 9 & 13\\
+Q16 & 8 & 10 & 15 & 6 & 5\\
+Q17 (como respondido) & 4 & 4 & 15 & 15 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Confiança: mediana 3,50 (IQR 2,75--4,00; média 3,40). Dependência: mediana 3,00 (IQR 2,50--3,31; média 2,97). O gráfico de barras divergentes está na aba ``Itens Likert'' do painel.
+
+\subsection{Confiabilidade}
+\begin{center}\small
+\begin{tabular}{@{}llrccc@{}}
+\toprule
+Construto & Itens & $n$ & $\alpha$ & IC 95\% & $\ge0{,}70$?\\
+\midrule
+Confiança & Q10--Q13 & 44 & \textbf{0,811} & [0,70; 0,89] & Sim\\
+Dependência & Q14--Q17 & 44 & \textbf{0,598} & [0,36; 0,76] & \textbf{Não}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Remover qualquer item da dependência \emph{reduz} o $\alpha$ (sem Q14: 0,52; Q15: 0,65; Q16: 0,56; Q17: 0,36); não há item a retirar. A QP2 deve ser lida com cautela, pois o construto é pouco consistente nesta amostra.
+
+\subsection{Questões de pesquisa}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l l r r r Y r@{}}
+\toprule
+QP & Teste & $n$ & $p$ & $p_{\text{Holm}}$ & Efeito & Margem\\
+\midrule
+QP1 & Spearman & 44 & 0,690 & 1,000 & $\rho=-0{,}06$ (IC95\% $-0{,}39$ a $0{,}27$) & $\pm14{,}8$ p.p.\\
+QP2 & Kruskal-Wallis & 44 & 0,236 & 0,708 & $\varepsilon^2=0{,}067$ (moderado) & $\pm14{,}8$ p.p.\\
+QP3 & Mann-Whitney & 12 & n/c & --- & --- & $\pm28{,}3$ p.p.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{QP1.} Medianas de confiança por frequência: diária 3,50; quase diária 3,50; semanal 3,63; mensal 4,25 ($n=3$); raramente 2,00 ($n=1$). Sem associação detectável; o IC de $\rho$ vai de moderadamente negativo a moderadamente positivo, então a amostra não exclui efeitos de tamanho médio.
+
+\textbf{QP2.} Medianas de dependência: 1º--4º 2,88 ($n=22$); 5º--8º 3,00 ($n=20$); 9º+ 2,13 ($n=2$). Dunn com Holm: 1º--4º $\times$ 5º--8º $p=0{,}604$; 1º--4º $\times$ 9º+ $p=0{,}277$; 5º--8º $\times$ 9º+ $p=0{,}272$. Nenhum par significativo; o grupo 9º+ é pequeno demais para qualquer leitura.
+
+\textbf{QP3.} Em Q9, 32 pessoas marcaram ambos os usos ou nenhum dos dois e ficam fora do recorte; restaram 1 (só gerar código) e 11 (só dúvidas). Com $n=1$ o teste não faz sentido (``n/c'' = não calculado). \textbf{A QP3 permanece sem resposta.} Marcar vários usos é o padrão: 30 de 44 geram código, mas quase todos também tiram dúvidas.
+
+\subsection{Respostas abertas (Q20)}
+21 das 44 respostas válidas têm texto. Leitura preliminar (\textbf{sem a codificação independente por dois integrantes prevista no protocolo}): predominam relatos de ganho de rapidez e de apoio à compreensão, e cinco respostas mencionam, ao lado do benefício, dependência ou perda de base. É coerente com 59\% marcando ``ajudou muito'' em Q19, mas é impressão do leitor, não resultado codificado.
+
+\section{Desvios em relação ao protocolo}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}c Y Y@{}}
+\toprule
+\# & Desvio & Motivo / efeito\\
+\midrule
+1 & Início da coleta em \textbf{16/11}, não 13/11 & Abertura do formulário depois do previsto; reduz a janela.\\
+2 & 4 respostas em \textbf{25/11}, após o fim previsto (23/11) & Tentativa de alcançar o mínimo de 50; estão no conjunto analisado.\\
+3 & \textbf{44 válidas}, abaixo do mínimo de 50 & Margem de $\pm14{,}8$ em vez de $\pm13{,}9$ p.p.; resultados mais frágeis.\\
+4 & \textbf{QP3 não testada} & Grupo ``só gerar código'' com $n=1$; resultado inconclusivo.\\
+5 & $\alpha$ da dependência $=0{,}598$ ($<0{,}70$) & Nenhuma retirada de item melhora o $\alpha$; construto mantido com ressalva.\\
+6 & Codificação de Q20 incompleta & Só leitura preliminar; dupla codificação ainda não feita.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Nenhuma mudança foi feita no instrumento, nos critérios de descarte ou nos testes após o início da coleta (todas as respostas são da versão 1.0.0 do formulário). O protocolo foi versionado antes da primeira resposta (última alteração em 12/11/2026; primeira resposta em 16/11/2026).
+
+\section{Ameaças à validade}
+\begin{itemize}
+  \item \textbf{Autosseleção e viés de canal:} respondentes tendem a ser usuários frequentes (82\% diário ou quase) vindos de grupos de WhatsApp; não generalizar.
+  \item \textbf{Desejabilidade social:} possível subestimação do uso; 48\% relatam restrições dos professores (Q8).
+  \item \textbf{Autorrelato:} percepções, não desempenho.
+  \item \textbf{Validade de construto:} dependência com $\alpha=0{,}598$.
+  \item \textbf{Validade de conclusão:} $n=44$, três testes, grupos desbalanceados; falta de significância não é ausência de efeito.
+  \item \textbf{Respostas repetidas:} o anonimato impede bloqueio total; mitigado por marcador no aparelho, descarte de idênticas e sinalização de quase-duplicatas (nenhuma encontrada).
+  \item \textbf{Causalidade:} apenas associações.
+\end{itemize}
+
+\section{Conclusões e trabalho futuro}
+Com 44 respostas válidas, não encontramos associação entre frequência de uso e confiança (QP1) nem diferença de dependência entre períodos (QP2), e a QP3 ficou sem resposta por desbalanceamento. A amostra é pequena, concentrada em usuários frequentes e com um construto pouco consistente; os resultados são \textbf{exploratórios}. Num novo ciclo: ampliar e diversificar a amostra (sobretudo 9º período em diante), formular Q9 como escolha do uso \emph{principal} para viabilizar a QP3 e revisar os itens de dependência.
+
+\section{Evidências da coleta}
+\begin{itemize}
+  \item Exportação bruta (CSV) com data e hora de cada resposta, gerada na aba ``Exportação'' do painel, sem dados pessoais.
+  \item Capturas datadas dos canais de divulgação, com contatos ocultados. \todo{a anexar pelo grupo}
+  \item Acesso ao painel e ao banco durante a apresentação.
+  \item Histórico de commits do repositório comprovando a entrega do protocolo antes da coleta.
+\end{itemize}
+
+\end{document}
