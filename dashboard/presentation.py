@@ -40,6 +40,9 @@ def _f(x: float, d: int = 2) -> str:
 def narrativa(r: pd.Series, rq: dict, q: dict, sc: pd.DataFrame, posthoc: pd.DataFrame | None) -> str:
     """Texto em portugues simples. Nunca afirma causalidade; respeita o p ajustado (Holm)."""
     if r["n"] < 4 or pd.isna(r["p"]):
+        if rq["test"] == "mannwhitney":
+            return (f"Teste não realizado: com {int(r['n'])} respostas no recorte, os grupos comparados ficaram com "
+                    f"{r.get('detalhe', '')} (muito desbalanceados). Resultado inconclusivo.")
         return "Ainda não há respostas suficientes para este teste."
     sig = r["p_holm"] < 0.05
     mag = magnitude(r["efeito_nome"], r["efeito"])
@@ -134,7 +137,7 @@ def build_slides(bruto: pd.DataFrame, q: dict, sintetico: bool = False) -> list[
         slides.append({"titulo": "Confiabilidade dos construtos", "fig": None, "texto": "Alfa de Cronbach. " + "; ".join(linhas) + "."})
 
     slides.append({"titulo": "Limitações", "fig": None, "lista": LIMITACOES, "texto": ""})
-    slides.append({"titulo": "Obrigado", "fig": None, "texto": "Dados, código e protocolo estão no repositório do grupo.", "capa": True})
+    slides.append({"titulo": "Obrigado", "fig": None, "texto": "Código e protocolo estão no repositório do grupo; os dados brutos ficam fora dele, por privacidade.", "capa": True})
     return slides
 
 
