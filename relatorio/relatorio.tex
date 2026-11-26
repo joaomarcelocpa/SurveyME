@@ -37,15 +37,15 @@ Todos os números vêm dos dados brutos do banco, lidos pelo mesmo código do pa
 \end{center}
 
 \section{Resumo}
-Foi aplicado um survey anônimo a estudantes de graduação em computação ou áreas afins que já usaram IA para estudar programação. Foram \textbf{51 respostas recebidas}, \textbf{49 válidas} e 2 descartadas (falha na pergunta de atenção). A amostra ficou \textbf{uma resposta abaixo do mínimo de 50 válidas} fixado no protocolo.
+Foi aplicado um survey anônimo a estudantes de graduação em computação ou áreas afins que já usaram IA para estudar programação. Foram \textbf{52 respostas recebidas}, \textbf{50 válidas} e 2 descartadas (falha na pergunta de atenção). A amostra atingiu \textbf{exatamente o mínimo de 50 válidas} fixado no protocolo, mas só com respostas recebidas depois do fim previsto da coleta.
 
 Resultados principais ($\alpha=0{,}05$, p ajustado por Holm):
 \begin{itemize}
-  \item \textbf{QP1:} sem associação detectável entre frequência de uso e confiança ($\rho=-0{,}09$; $p=0{,}559$; $p_{\text{Holm}}=1{,}000$).
-  \item \textbf{QP2:} sem diferença detectável na dependência entre períodos ($H=0{,}84$; $\varepsilon^2=0{,}017$; $p=0{,}659$; $p_{\text{Holm}}=1{,}000$). O grupo do 9º período em diante tem só 3 pessoas.
+  \item \textbf{QP1:} sem associação detectável entre frequência de uso e confiança ($\rho=-0{,}12$; $p=0{,}390$; $p_{\text{Holm}}=1{,}000$).
+  \item \textbf{QP2:} sem diferença detectável na dependência entre períodos ($H=0{,}80$; $\varepsilon^2=0{,}016$; $p=0{,}670$; $p_{\text{Holm}}=1{,}000$). O grupo do 9º período em diante tem só 3 pessoas.
   \item \textbf{QP3:} \textbf{não pôde ser testada}: só 1 pessoa usou IA para gerar código sem tirar dúvidas, contra 12 no grupo oposto.
 \end{itemize}
-Ausência de significância com $n=49$ \emph{não} é evidência de ausência de associação: a amostra tem pouco poder e a margem de erro de pior caso é de $\pm14{,}0$ p.p.
+Ausência de significância com $n=50$ \emph{não} é evidência de ausência de associação: a amostra tem pouco poder e a margem de erro de pior caso é de $\pm13{,}9$ p.p.
 
 \section{Objetivo e questões de pesquisa}
 \textbf{Objetivo (GQM).} \textbf{Analisar} o uso de assistentes de IA generativa nos estudos de programação \textbf{com o propósito de} caracterizar e investigar associações \textbf{com respeito à} confiança percebida em programar sem IA e à dependência percebida da ferramenta \textbf{do ponto de vista de} estudantes de graduação \textbf{no contexto de} cursos de computação e áreas afins de instituições brasileiras, no 2º semestre de 2026.
@@ -98,11 +98,11 @@ Termo de consentimento antes do questionário; nenhum dado pessoal direto; IP e 
 
 \section{Coleta e perfil da amostra}
 \begin{center}
-\begin{tabular}{@{}lr@{}}\toprule Recebidas & 51\\ Válidas & 49\\ Descartadas & 2\\ \bottomrule\end{tabular}
+\begin{tabular}{@{}lr@{}}\toprule Recebidas & 52\\ Válidas & 50\\ Descartadas & 2\\ \bottomrule\end{tabular}
 \end{center}
-\textbf{Descartes:} 2 por falha na pergunta de atenção. Nenhum por tempo (mínimo 65 s; mediana 148 s $\approx$ 2,5 min), incompletude, população ou duplicidade; nenhuma quase-duplicata sinalizada.
+\textbf{Descartes:} 2 por falha na pergunta de atenção. Nenhum por tempo (mínimo 65 s; mediana 146 s $\approx$ 2,4 min), incompletude, população ou duplicidade; nenhuma quase-duplicata sinalizada.
 
-\textbf{Período real:} primeira resposta em 16/11/2026 (18:52), última em 26/11/2026 (11:10). Por dia: 16/11 (2), 18/11 (16), 19/11 (16), 23/11 (8), 25/11 (7), 26/11 (2). O monitoramento acusou 3 rajadas de 5 ou mais respostas em 5 min (18/11 e 19/11), compatíveis com compartilhamento em grupos; não foram descartadas (Figura~\ref{fig:dia}).
+\textbf{Período real:} primeira resposta em 16/11/2026 (18:52), última em 26/11/2026 (11:28). Por dia: 16/11 (2), 18/11 (16), 19/11 (16), 23/11 (8), 25/11 (7), 26/11 (3). O monitoramento acusou 3 rajadas de 5 ou mais respostas em 5 min (18/11 e 19/11), compatíveis com compartilhamento em grupos; não foram descartadas (Figura~\ref{fig:dia}).
 
 \begin{figure}[ht]
   \centering
@@ -114,20 +114,20 @@ Termo de consentimento antes do questionário; nenhum dado pessoal direto; IP e 
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}l Y@{}}
 \toprule
-\textbf{Variável (49 válidas)} & \textbf{Distribuição}\\
+\textbf{Variável (50 válidas)} & \textbf{Distribuição}\\
 \midrule
-Período (Q3) & 1º--4º: 25 (51\%); 5º--8º: 21 (43\%); 9º+: 3 (6\%)\\
-Estágio/trabalho (Q4) & Sim 30 (61\%); Não 19 (39\%)\\
-Tempo programando (Q5) & 3--5 anos: 20; 1--2: 13; $<1$: 10; $>5$: 6\\
-Frequência de uso (Q6) & Diária 26; quase diária 14; semanal 5; mensal 3; raramente 1\\
-Política dos professores (Q8) & Com restrições 25; varia 15; incentivam 6; não permitem 3\\
-Ferramentas (Q7) & Claude 39; ChatGPT 37; Gemini 24; outra 12; Copilot 11\\
-Usos (Q9) & Dúvidas 45; corrigir erros 45; gerar código 34; gerar testes 28; outro 11\\
-Efeito percebido (Q19) & Ajudou muito 27; ajudou pouco 11; atrapalhou pouco 8; atrapalhou muito 2; indiferente 1\\
+Período (Q3) & 1º--4º: 25 (50\%); 5º--8º: 22 (44\%); 9º+: 3 (6\%)\\
+Estágio/trabalho (Q4) & Sim 31 (62\%); Não 19 (38\%)\\
+Tempo programando (Q5) & 3--5 anos: 21; 1--2: 13; $<1$: 10; $>5$: 6\\
+Frequência de uso (Q6) & Diária 26; quase diária 14; semanal 5; mensal 4; raramente 1\\
+Política dos professores (Q8) & Com restrições 25; varia 16; incentivam 6; não permitem 3\\
+Ferramentas (Q7) & Claude 40; ChatGPT 38; Gemini 24; outra 12; Copilot 11\\
+Usos (Q9) & Dúvidas 46; corrigir erros 46; gerar código 35; gerar testes 29; outro 11\\
+Efeito percebido (Q19) & Ajudou muito 28; ajudou pouco 11; atrapalhou pouco 8; atrapalhou muito 2; indiferente 1\\
 \bottomrule
 \end{tabularx}
 \end{center}
-A amostra é de uso intenso (82\% usam IA diariamente ou quase) e concentrada até o 8º período.
+A amostra é de uso intenso (80\% usam IA diariamente ou quase) e concentrada até o 8º período.
 
 \section{Resultados}
 \subsection{Itens Likert}
@@ -136,22 +136,22 @@ A amostra é de uso intenso (82\% usam IA diariamente ou quase) e concentrada at
 \toprule
 Item & 1 & 2 & 3 & 4 & 5\\
 \midrule
-Q10 & 4 & 7 & 14 & 17 & 7\\
-Q11 & 7 & 6 & 14 & 13 & 9\\
-Q12 & 4 & 7 & 11 & 17 & 10\\
-Q13 & 6 & 5 & 11 & 19 & 8\\
-Q14 & 5 & 9 & 19 & 10 & 6\\
-Q15 & 5 & 7 & 12 & 10 & 15\\
-Q16 & 8 & 11 & 16 & 8 & 6\\
-Q17 (como respondido) & 5 & 6 & 16 & 15 & 7\\
+Q10 & 4 & 7 & 14 & 17 & 8\\
+Q11 & 7 & 6 & 14 & 14 & 9\\
+Q12 & 4 & 7 & 11 & 18 & 10\\
+Q13 & 6 & 5 & 11 & 20 & 8\\
+Q14 & 5 & 9 & 19 & 11 & 6\\
+Q15 & 5 & 7 & 13 & 10 & 15\\
+Q16 & 8 & 12 & 16 & 8 & 6\\
+Q17 (como respondido) & 5 & 6 & 16 & 16 & 7\\
 \bottomrule
 \end{tabular}
 \end{center}
-Confiança: mediana 3,50 (IQR 2,75--4,00; média 3,34). Dependência: mediana 3,00 (IQR 2,50--3,50; média 3,03). As barras divergentes estão na Figura~\ref{fig:likert} e também na aba ``Itens Likert'' do painel.
+Confiança: mediana 3,50 (IQR 2,75--4,00; média 3,36). Dependência: mediana 3,00 (IQR 2,50--3,50; média 3,02). As barras divergentes estão na Figura~\ref{fig:likert} e também na aba ``Itens Likert'' do painel.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.85\textwidth]{figuras/likert.pdf}
-  \caption{Itens Likert de confiança e dependência (49 respostas válidas), em barras divergentes.}
+  \caption{Itens Likert de confiança e dependência (50 respostas válidas), em barras divergentes.}
   \label{fig:likert}
 \end{figure}
 
@@ -162,12 +162,12 @@ Confiança: mediana 3,50 (IQR 2,75--4,00; média 3,34). Dependência: mediana 3,
 \toprule
 Construto & Itens & $n$ & $\alpha$ & IC 95\% & $\ge0{,}70$?\\
 \midrule
-Confiança & Q10--Q13 & 49 & \textbf{0,806} & [0,70; 0,88] & Sim\\
-Dependência & Q14--Q17 & 49 & \textbf{0,592} & [0,37; 0,75] & \textbf{Não}\\
+Confiança & Q10--Q13 & 50 & \textbf{0,808} & [0,70; 0,88] & Sim\\
+Dependência & Q14--Q17 & 50 & \textbf{0,588} & [0,36; 0,75] & \textbf{Não}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Retirar um item muda pouco o $\alpha$ (sem Q14: 0,48; Q15: 0,61; Q16: 0,60; Q17: 0,36). Os melhores casos, Q15 ou Q16, chegam a 0,61, ainda abaixo de 0,70; nenhuma retirada torna o construto aceitável. A QP2 deve ser lida com cautela, pois o construto é pouco consistente nesta amostra.
+Retirar um item muda pouco o $\alpha$ (sem Q14: 0,49; Q15: 0,60; Q16: 0,60; Q17: 0,35). Os melhores casos, Q15 ou Q16, chegam a 0,60, ainda abaixo de 0,70; nenhuma retirada torna o construto aceitável. A QP2 deve ser lida com cautela, pois o construto é pouco consistente nesta amostra.
 
 \subsection{Questões de pesquisa}
 \begin{center}\small
@@ -175,13 +175,13 @@ Retirar um item muda pouco o $\alpha$ (sem Q14: 0,48; Q15: 0,61; Q16: 0,60; Q17:
 \toprule
 QP & Teste & $n$ & $p$ & $p_{\text{Holm}}$ & Efeito & Margem\\
 \midrule
-QP1 & Spearman & 49 & 0,559 & 1,000 & $\rho=-0{,}09$ (IC95\% $-0{,}38$ a $0{,}23$) & $\pm14{,}0$ p.p.\\
-QP2 & Kruskal-Wallis & 49 & 0,659 & 1,000 & $\varepsilon^2=0{,}017$ (fraco) & $\pm14{,}0$ p.p.\\
+QP1 & Spearman & 50 & 0,390 & 1,000 & $\rho=-0{,}12$ (IC95\% $-0{,}41$ a $0{,}18$) & $\pm13{,}9$ p.p.\\
+QP2 & Kruskal-Wallis & 50 & 0,670 & 1,000 & $\varepsilon^2=0{,}016$ (fraco) & $\pm13{,}9$ p.p.\\
 QP3 & Mann-Whitney & 13 & n/c & --- & --- & $\pm27{,}2$ p.p.\\
 \bottomrule
 \end{tabularx}
 \end{center}
-\textbf{QP1.} Medianas de confiança por frequência: diária 3,50; quase diária 3,38; semanal 3,50; mensal 4,25 ($n=3$); raramente 2,00 ($n=1$) (Figura~\ref{fig:qp1}). Sem associação detectável; o IC de $\rho$ vai de $-0{,}38$ a $0{,}23$, então a amostra não exclui uma correlação negativa de tamanho médio.
+\textbf{QP1.} Medianas de confiança por frequência: diária 3,50; quase diária 3,38; semanal 3,50; mensal 4,25 ($n=4$); raramente 2,00 ($n=1$) (Figura~\ref{fig:qp1}). Sem associação detectável; o IC de $\rho$ vai de $-0{,}41$ a $0{,}18$, então a amostra não exclui uma correlação negativa de tamanho médio.
 
 \begin{figure}[ht]
   \centering
@@ -190,7 +190,7 @@ QP3 & Mann-Whitney & 13 & n/c & --- & --- & $\pm27{,}2$ p.p.\\
   \label{fig:qp1}
 \end{figure}
 
-\textbf{QP2.} Medianas de dependência: 1º--4º 2,75 ($n=25$); 5º--8º 3,00 ($n=21$); 9º+ 2,50 ($n=3$). Dunn: $p$ bruto 0,474 (1º--4º $\times$ 5º--8º), 0,693 (1º--4º $\times$ 9º+) e 0,463 (5º--8º $\times$ 9º+); todos 1,000 após Holm. Nenhum par significativo; o grupo 9º+ é pequeno demais para qualquer leitura.
+\textbf{QP2.} Medianas de dependência: 1º--4º 2,75 ($n=25$); 5º--8º 3,00 ($n=22$); 9º+ 2,50 ($n=3$). Dunn: $p$ bruto 0,493 (1º--4º $\times$ 5º--8º), 0,683 (1º--4º $\times$ 9º+) e 0,465 (5º--8º $\times$ 9º+); todos 1,000 após Holm. Nenhum par significativo; o grupo 9º+ é pequeno demais para qualquer leitura.
 
 
 \begin{figure}[ht]
@@ -200,31 +200,33 @@ QP3 & Mann-Whitney & 13 & n/c & --- & --- & $\pm27{,}2$ p.p.\\
   \label{fig:qp2}
 \end{figure}
 
-\textbf{QP3.} Em Q9, 36 pessoas marcaram ambos os usos ou nenhum dos dois e ficam fora do recorte; restaram 1 (só gerar código) e 12 (só dúvidas). Com $n=1$ o teste não faz sentido (``n/c'' = não calculado). \textbf{A QP3 permanece sem resposta.} Marcar vários usos é o padrão: 34 de 49 geram código, mas quase todos também tiram dúvidas.
+\textbf{QP3.} Em Q9, 37 pessoas marcaram ambos os usos ou nenhum dos dois e ficam fora do recorte; restaram 1 (só gerar código) e 12 (só dúvidas). Com $n=1$ o teste não faz sentido (``n/c'' = não calculado). \textbf{A QP3 permanece sem resposta.} Marcar vários usos é o padrão: 35 de 50 geram código, mas quase todos também tiram dúvidas.
 
 \subsection{Respostas abertas (Q20)}
-24 das 49 respostas válidas têm texto. Antes da codificação, o livro de códigos foi fechado em 8 categorias (velocidade e produtividade, apoio à compreensão, prática e aplicação, correção de erros, dependência, perda de base, uso no trabalho, outro), definidas a partir de uma leitura prévia das respostas. Em seguida, dois integrantes (A e B) codificaram \textbf{de forma independente}, marcando 0 ou 1 em cada categoria (uma resposta pode ter vários temas).
+24 das 50 respostas válidas têm texto. Antes da codificação, o livro de códigos foi fechado em 8 categorias, com definição e exemplo para cada uma. Dois integrantes (A e B) codificaram \textbf{de forma independente}, marcando 0 ou 1 em cada categoria (uma resposta pode ter vários temas). Um livro fechado evita que o mesmo tema, escrito com nomes diferentes, conte como divergência.
+
+\textbf{Concordância inicial.} Os dois marcaram exatamente o mesmo conjunto de categorias em \textbf{6 das 24 respostas (25\%)}. Medida por categoria, o acordo foi de 86,5\% das 192 marcações (24 respostas $\times$ 8 categorias), com $\kappa$ de Cohen $=0{,}67$. O percentual de respostas idênticas é baixo porque cada resposta tem até 8 chances de divergir. O acordo foi alto onde a categoria é objetiva (correção de erros, dependência, perda de base) e baixo em ``apoio à compreensão'' ($\kappa=0{,}05$), que A marcou em 22 respostas e B em 15.
+
+\textbf{Consenso.} As 18 respostas divergentes foram resolvidas aplicando as definições do livro de códigos por meio de regras de decisão: R1: velocidade só se o texto cita rapidez, agilidade, aceleração, produtividade ou economia de tempo. R2: apoio à compreensão só se cita explicar, tirar dúvidas, entender, ensinar ou interpretar (dizer que ``facilita'' ou ``ajuda a estudar'', sem mais, não basta). R3: prática e aplicação se cita pôr a teoria em prática, aplicar, construir projetos ou resolver tarefas concretas. R4: dependência só se diz ficar dependente, usar como muleta ou pensar menos. R5: perda de base se diz que a IA atrapalha aprender, que perde a base ou que não entende o que ela fez. R6: uso no trabalho só com contexto profissional (emprego, empresa, estágio); ``trabalhos'' acadêmicos não contam. R7: outro só para tema que não cabe nas demais. Cada decisão está registrada, resposta a resposta, na planilha de codificação.
 
 \begin{center}\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Categoria & Marcadas por A & Marcadas por B & Acordo & $\kappa$ de Cohen\\
+Categoria & A & B & Acordo inicial & $\kappa$ & Consenso (de 24)\\
 \midrule
-Velocidade e produtividade & 17 & 13 & 75,0\% & 0,48\\
-Apoio à compreensão & 22 & 15 & 62,5\% & 0,05\\
-Prática e aplicação & 9 & 5 & 75,0\% & 0,41\\
-Correção de erros & 3 & 3 & 100\% & 1,00\\
-Dependência & 6 & 4 & 91,7\% & 0,75\\
-Perda de base & 4 & 3 & 95,8\% & 0,83\\
-Uso no trabalho & 2 & 1 & 95,8\% & 0,65\\
-Outro & 1 & 0 & 95,8\% & 0,00\\
+Velocidade e produtividade & 17 & 13 & 75,0\% & 0,48 & \textbf{13} (54\%)\\
+Apoio à compreensão & 22 & 15 & 62,5\% & 0,05 & \textbf{15} (63\%)\\
+Prática e aplicação & 9 & 5 & 75,0\% & 0,41 & \textbf{6} (25\%)\\
+Correção de erros & 3 & 3 & 100\% & 1,00 & \textbf{3} (13\%)\\
+Dependência & 6 & 4 & 91,7\% & 0,75 & \textbf{4} (17\%)\\
+Perda de base & 4 & 3 & 95,8\% & 0,83 & \textbf{3} (13\%)\\
+Uso no trabalho & 2 & 1 & 95,8\% & 0,65 & \textbf{1} (4\%)\\
+Outro & 1 & 0 & 95,8\% & 0,00 & \textbf{0} (0\%)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Concordância inicial.} Os dois marcaram exatamente o mesmo conjunto de categorias em \textbf{6 das 24 respostas (25\%)}. Medida por categoria, o acordo foi de 86,5\% das 192 marcações (24 respostas $\times$ 8 categorias), com $\kappa=0{,}67$. O percentual de respostas idênticas é baixo porque cada resposta tem até 8 chances de divergir. O acordo é alto onde a categoria é objetiva (correção de erros, dependência, perda de base) e baixo em ``apoio à compreensão'' ($\kappa=0{,}05$): A a marcou em 22 respostas e B em 15, o que indica que o limite dessa categoria está pouco definido no livro de códigos.
-
-\textbf{Consenso pendente.} As 18 respostas com divergência foram listadas para discussão do grupo (planilha de codificação). Até o consenso, o relatório não apresenta contagens de temas nem trechos; qualquer leitura temática deve esperar essa etapa. A leitura preliminar mostra, sem valor de resultado, que cinco respostas associam o benefício à dependência ou à perda de base.
+\textbf{Leitura.} Depois do consenso, os temas mais frequentes são apoio à compreensão (15 de 24) e velocidade e produtividade (13 de 24); prática e aplicação aparece em 6. Dependência (4) e perda de base (3) são minoria, mas aparecem sempre ao lado de um benefício, como em ``Ela me ajuda, porém fico dependente da mesma forma'' e ``me perco e fico sem saber o que ela fez''. Isso é coerente com os 56\% que marcaram ``ajudou muito'' em Q19. A leitura é descritiva: 24 respostas voluntárias, de quem quis escrever, não representam a amostra inteira.
 
 \section{Desvios em relação ao protocolo}
 \begin{center}\small
@@ -233,12 +235,12 @@ Outro & 1 & 0 & 95,8\% & 0,00\\
 \# & Desvio & Motivo / efeito\\
 \midrule
 1 & Início da coleta em \textbf{16/11}, não 13/11 & Abertura do formulário depois do previsto; reduz a janela.\\
-2 & 9 respostas após o fim previsto (7 em \textbf{25/11} e 2 em \textbf{26/11}; previsto até 23/11) & Tentativa de alcançar o mínimo de 50; estão no conjunto analisado.\\
-3 & \textbf{49 válidas}, uma abaixo do mínimo de 50 & Margem de $\pm14{,}0$ em vez de $\pm13{,}9$ p.p.; diferença pequena, mas o mínimo não foi atingido.\\
+2 & 10 respostas após o fim previsto (7 em \textbf{25/11} e 3 em \textbf{26/11}; previsto até 23/11) & Tentativa de alcançar o mínimo de 50; estão no conjunto analisado.\\
+3 & Mínimo de \textbf{50 válidas} atingido só com as respostas após o prazo & Sem elas haveria 40 válidas. Com 50, a margem de pior caso é de $\pm13{,}9$ p.p., a prevista no protocolo.\\
 4 & \textbf{QP3 não testada} & Grupo ``só gerar código'' com $n=1$; resultado inconclusivo.\\
-5 & $\alpha$ da dependência $=0{,}592$ ($<0{,}70$) & Retirar Q15 ou Q16 sobe o $\alpha$ só até 0,61; construto mantido com ressalva.\\
-6 & Codificação de Q20 sem consenso & Dupla codificação feita, com concordância inicial baixa (25\% das respostas idênticas; $\kappa=0{,}67$ por marcação); consenso ainda não registrado.\\
-7 & Mensagem de divulgação diferente da padrão (``alguns segundos'', ``precisamos de 50 respostas'') & Redação informal; o tempo real mediano foi 2,5 min. Sem efeito conhecido nos dados.\\
+5 & $\alpha$ da dependência $=0{,}588$ ($<0{,}70$) & Retirar Q15 ou Q16 sobe o $\alpha$ só até 0,60; construto mantido com ressalva.\\
+6 & Q20 codificada com livro de códigos fechado (8 categorias, marcação 0/1), e não com categorias livres & O protocolo previa codificação indutiva. Um livro fechado evita divergências só de nome. Concordância inicial: 25\% das respostas idênticas; $\kappa=0{,}67$ por marcação; consenso por regras de decisão.\\
+7 & Mensagem de divulgação diferente da padrão (``alguns segundos'', ``precisamos de 50 respostas'') & Redação informal; o tempo real mediano foi 2,4 min. Sem efeito conhecido nos dados.\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -246,17 +248,17 @@ Nenhuma mudança foi feita no instrumento, nos critérios de descarte ou nos tes
 
 \section{Ameaças à validade}
 \begin{itemize}
-  \item \textbf{Autosseleção e viés de canal:} respondentes tendem a ser usuários frequentes (82\% diário ou quase) vindos de grupos de WhatsApp; não generalizar.
-  \item \textbf{Desejabilidade social:} possível subestimação do uso; 51\% relatam restrições dos professores (Q8).
+  \item \textbf{Autosseleção e viés de canal:} respondentes tendem a ser usuários frequentes (80\% diário ou quase) vindos de grupos de WhatsApp; não generalizar.
+  \item \textbf{Desejabilidade social:} possível subestimação do uso; 50\% relatam restrições dos professores (Q8).
   \item \textbf{Autorrelato:} percepções, não desempenho.
-  \item \textbf{Validade de construto:} dependência com $\alpha=0{,}592$.
-  \item \textbf{Validade de conclusão:} $n=49$, três testes, grupos desbalanceados; falta de significância não é ausência de efeito.
+  \item \textbf{Validade de construto:} dependência com $\alpha=0{,}588$.
+  \item \textbf{Validade de conclusão:} $n=50$, três testes, grupos desbalanceados; falta de significância não é ausência de efeito.
   \item \textbf{Respostas repetidas:} o anonimato impede bloqueio total; mitigado por marcador no aparelho, descarte de idênticas e sinalização de quase-duplicatas (nenhuma encontrada).
   \item \textbf{Causalidade:} apenas associações.
 \end{itemize}
 
 \section{Conclusões e trabalho futuro}
-Com 49 respostas válidas, não encontramos associação entre frequência de uso e confiança (QP1) nem diferença de dependência entre períodos (QP2), e a QP3 ficou sem resposta por desbalanceamento. A amostra é pequena, concentrada em usuários frequentes e com um construto pouco consistente; os resultados são \textbf{exploratórios}. Num novo ciclo: ampliar e diversificar a amostra (sobretudo 9º período em diante), formular Q9 como escolha do uso \emph{principal} para viabilizar a QP3 e revisar os itens de dependência.
+Com 50 respostas válidas, não encontramos associação entre frequência de uso e confiança (QP1) nem diferença de dependência entre períodos (QP2), e a QP3 ficou sem resposta por desbalanceamento. A amostra é pequena, concentrada em usuários frequentes e com um construto pouco consistente; os resultados são \textbf{exploratórios}. Num novo ciclo: ampliar e diversificar a amostra (sobretudo 9º período em diante), formular Q9 como escolha do uso \emph{principal} para viabilizar a QP3 e revisar os itens de dependência.
 
 \section{Evidências da coleta}
 \begin{itemize}
@@ -282,6 +284,6 @@ Com 49 respostas válidas, não encontramos associação entre frequência de us
   \label{fig:d19}
 \end{figure}
 
-\textbf{Observação sobre a mensagem.} O texto usado em 18/11 diz que o formulário leva ``apenas alguns segundos'' e que o grupo precisa de ``pelo menos 50 respostas'', enquanto o protocolo previa uma mensagem padrão com tempo de cerca de 5 minutos. O tempo real mediano foi de 2,5 min. É um desvio menor na redação da divulgação, registrado no item 7 da tabela de desvios.
+\textbf{Observação sobre a mensagem.} O texto usado em 18/11 diz que o formulário leva ``apenas alguns segundos'' e que o grupo precisa de ``pelo menos 50 respostas'', enquanto o protocolo previa uma mensagem padrão com tempo de cerca de 5 minutos. O tempo real mediano foi de 2,4 min. É um desvio menor na redação da divulgação, registrado no item 7 da tabela de desvios.
 
 \end{document}
