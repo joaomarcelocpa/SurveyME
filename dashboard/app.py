@@ -363,7 +363,52 @@ def pagina_monitor():
     _monitor_corpo()
 
 
+def pagina_evidencias():
+    import hashlib
+    from datetime import datetime
+
+    st.title("Evidências da coleta")
+    st.caption("Registro digital das respostas, com data e hora de cada uma (horário de Brasília). Sem dados pessoais: o banco não guarda nome, e-mail, IP nem identificador.")
+    try:
+        bruto = carregar()
+    except Exception as e:  # noqa: BLE001
+        st.error(str(e) if isinstance(e, ConfigError) else f"Não foi possível ler os dados: {type(e).__name__}")
+        return
+    if bruto.empty:
+        st.info("Ainda não há respostas.")
+        return
+    if _sintetico(bruto):
+        st.warning("DADOS SINTÉTICOS DE DESENVOLVIMENTO. Não representam coleta real.")
+    todos = an.classify(bruto, q)
+    quando = monitor.local(todos["created_at"])
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Respostas registradas", len(todos))
+    c2.metric("Primeira", quando.min().strftime("%d/%m/%Y %H:%M"))
+    c3.metric("Última", quando.max().strftime("%d/%m/%Y %H:%M"))
+    c4.metric("Dias com resposta", quando.dt.date.nunique())
+
+    st.subheader("Respostas por dia")
+    por_dia = quando.dt.strftime("%Y-%m-%d").value_counts().sort_index()
+    st.plotly_chart(go.Figure(go.Bar(x=list(por_dia.index), y=list(por_dia.values))).update_layout(
+        height=280, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="respostas", xaxis_type="category"), width="stretch")
+
+    st.subheader("Exportação bruta")
+    texto = st.checkbox("Incluir o texto livre (Q20)", value=False,
+                        help="Q20 é digitada pela pessoa e pode conter algo identificável. Revise antes de exibir ou anexar.")
+    cols = ["id", "created_at", "form_version", "consent"] + [i["id"] for i in q["items"] if texto or i["id"] != "Q20"] + ["duration_s"]
+    raw = bruto.copy()
+    raw["created_at"] = quando.dt.strftime("%Y-%m-%d %H:%M:%S%z")
+    raw = raw[[c for c in cols if c in raw]]
+    dados = raw.to_csv(index=False).encode("utf-8")
+    st.write(f"{len(raw)} linhas, extraídas do banco em {datetime.now().strftime('%d/%m/%Y %H:%M')}.")
+    st.code(f"SHA-256: {hashlib.sha256(dados).hexdigest()}", language=None)
+    st.caption("O hash identifica este arquivo: gerado de novo com os mesmos dados, dá o mesmo valor.")
+    st.download_button("Baixar CSV de evidência", dados, "evidencia_respostas.csv", "text/csv")
+    st.dataframe(raw.head(10), hide_index=True)
+    st.caption("Prévia das 10 primeiras linhas.")
+
+
 PAGINAS = {"Painel": pagina_painel, "Apresentação": pagina_apresentacao, "Monitoramento": pagina_monitor,
-           "Metodologia e desvios": pagina_metodologia}
+           "Evidências": pagina_evidencias, "Metodologia e desvios": pagina_metodologia}
 pagina = st.sidebar.radio("Página", list(PAGINAS))
 PAGINAS[pagina]()
