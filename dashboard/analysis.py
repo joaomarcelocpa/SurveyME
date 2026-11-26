@@ -111,6 +111,23 @@ def classify(df: pd.DataFrame, q: dict, min_duration: float | None = None) -> pd
     return d
 
 
+def rotulos_motivo(q: dict) -> dict[str, str]:
+    """Texto exibido para cada motivo de descarte."""
+    att = next(i["id"] for i in q["items"] if i.get("role") == "attention")
+    return {"fora da população": "Fora do público-alvo",
+            "incompleta": "Resposta incompleta",
+            "falhou na atenção": f"Marcou errado a {att} (pergunta de atenção)",
+            "tempo muito curto": f"Respondeu em menos de {q['min_duration_seconds']} s",
+            "duplicada": "Resposta duplicada"}
+
+
+def tabela_descartes(todos: pd.DataFrame, q: dict) -> pd.DataFrame:
+    """Uma linha por motivo; cada resposta descartada conta uma vez, pelo motivo principal."""
+    cont = todos.loc[todos["motivo"] != "", "motivo"].value_counts()
+    rot = rotulos_motivo(q)
+    return pd.DataFrame({"Motivo": [rot[m] for m in cont.index], "Respostas descartadas": cont.values.astype(int)})
+
+
 def flag_near_duplicates(df: pd.DataFrame, q: dict, janela_min: int = 60, tolerancia: int = 2) -> pd.Series:
     """Sinaliza (sem descartar) respostas quase iguais a outra anterior: mesmo perfil (itens de perfil),
     escalas de construto com soma de diferencas absolutas <= `tolerancia`, em ate `janela_min` minutos.

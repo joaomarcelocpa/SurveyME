@@ -43,8 +43,8 @@ def test_apresentacao_slides_e_texto_sem_causalidade():
     bruto, _ = dados()
     slides = presentation.build_slides(bruto, Q, True)
     assert slides[0]["capa"] and slides[-1]["titulo"] == "Obrigado"
-    qps = [s for s in slides if s["titulo"].startswith("QP")]
-    assert len(qps) == 3 and all("não causalidade" in s["texto"] for s in qps)
+    qps = [s for s in slides if s["titulo"].startswith("RQ")]
+    assert len(qps) == 3 and all("não causalidade" in s["nota"] for s in qps)
     assert "DADOS SINTÉTICOS" in slides[0]["texto"]
 
 
@@ -70,3 +70,37 @@ def test_sem_url_do_banco_a_mensagem_diz_o_que_fazer(monkeypatch):
     monkeypatch.delenv("SURVEY_SOURCE", raising=False)
     with pytest.raises(ConfigError, match="dashboard/.env"):
         load_raw()
+
+
+def test_slides_legiveis_para_projecao():
+    bruto, _ = dados()
+    slides = {s["titulo"]: s for s in presentation.build_slides(bruto, Q, True)}
+    quem = slides["Quem respondeu"]
+    assert quem["fig"] is None and [t for _, t in quem["cartoes"]] == ["respostas recebidas", "válidas", "descartadas"]
+    for titulo, s in slides.items():
+        if titulo.startswith("RQ"):
+            assert s["blocos"][0][0] == "Resposta"
+            assert s["fig"].layout.xaxis.title.text[0].isupper()
+    assert any(t.startswith("RQ3: Quem só gera código") for t in slides)
+    assert "Q10 · Resolvo sem IA" in slides["Confiança e dependência"]["fig"].layout.yaxis.ticktext
+
+
+def test_slides_de_abertura():
+    bruto, _ = dados()
+    slides = presentation.build_slides(bruto, Q, True)
+    capa, contexto, perguntas = slides[:3]
+    assert len(capa["integrantes"]) == 5 and capa["imagem"].startswith("<svg")
+    assert contexto["titulo"] == "O que é o trabalho" and contexto["imagem"].startswith("<svg")
+    assert perguntas["titulo"] == "O que perguntamos" and len(perguntas["blocos"]) == 6
+    assert slides[3]["titulo"] == "Quem respondeu"
+    h = presentation.build_html(slides, True)
+    assert "Miguel Figueiredo" in h and h.count("<svg xmlns") >= 2
+
+
+def test_so_a_rq1_explica_como_ler_a_nota():
+    bruto, _ = dados()
+    slides = presentation.build_slides(bruto, Q, True)
+    com_ajuda = [s["titulo"][:3] for s in slides if s.get("ajuda")]
+    assert com_ajuda == ["RQ1"]
+    assert "3,75" in next(s["ajuda"] for s in slides if s.get("ajuda"))
+    assert "Como ler a nota" in presentation.build_html(slides, True)

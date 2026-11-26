@@ -98,7 +98,8 @@ def pagina_painel():
             ops = [o["value"] for o in items[iid]["options"] if an.tem_opcao(validos[iid], o["value"]).any()]
         else:
             ops = [o["value"] for o in items[iid]["options"] if o["value"] in set(validos[iid].dropna())]
-        esc = st.sidebar.multiselect(items[iid]["text"], ops, format_func=lambda v, i=iid: rotulo(i, v), key="f_" + iid)
+        esc = st.sidebar.multiselect(items[iid]["text"], ops, format_func=lambda v, i=iid: rotulo(i, v), key="f_" + iid,
+                                     placeholder="Escolha as opções", select_all=False, filter_mode=None)
         if esc:
             if multi:  # basta ter marcado qualquer uma das opcoes escolhidas
                 mask = pd.concat([an.tem_opcao(filtrado[iid], v) for v in esc], axis=1).any(axis=1)
@@ -107,7 +108,6 @@ def pagina_painel():
                 filtrado = filtrado[filtrado[iid].isin(esc)]
     st.sidebar.caption(f"{len(filtrado)} de {len(validos)} respostas válidas após filtros.")
 
-    min_n = q["min_duration_seconds"]
     t1, t2, t3, t4, t5 = st.tabs(["Perfil da amostra", "Itens Likert", "Questões de pesquisa", "Confiabilidade", "Exportação"])
 
     with t1:
@@ -117,11 +117,8 @@ def pagina_painel():
         c3.metric("Descartadas", len(todos) - len(validos))
         desc = todos[~todos["valida"]]
         if len(desc):
-            mot = pd.Series([m for ms in desc["motivos"] for m in ms]).value_counts().rename("ocorrências").to_frame()
-            mot["descartadas (motivo principal)"] = desc["motivo"].value_counts()
             st.subheader("Motivos de descarte")
-            st.dataframe(mot.fillna(0).astype(int))
-            st.caption(f"Uma resposta pode ter mais de um motivo; o principal segue a ordem da tabela. Tempo mínimo: {min_n} s.")
+            st.dataframe(an.tabela_descartes(todos, q), hide_index=True)
         sus = validos[an.flag_near_duplicates(validos, q)]
         if len(sus):
             st.subheader("Sinalizadas para revisão (não descartadas)")
@@ -135,9 +132,9 @@ def pagina_painel():
                 cont = cont[cont > 0].sort_values(ascending=False)
             else:
                 cont = filtrado[iid].value_counts()
-            tab = pd.DataFrame({"opção": [rotulo(iid, v) for v in cont.index], "n": cont.values,
+            tab = pd.DataFrame({"Opção": [rotulo(iid, v) for v in cont.index], "Respostas": cont.values,
                                 "%": (100 * cont.values / n).round(1) if n else 0,
-                                "± p.p.": [round(100 * an.margin_of_error(c / n, n), 1) for c in cont.values] if n else 0})
+                                "Margem (± p.p.)": [round(100 * an.margin_of_error(c / n, n), 1) for c in cont.values] if n else 0})
             with st.expander(items[iid]["text"], expanded=iid in ("Q3", "Q6")):
                 st.dataframe(tab, hide_index=True)
                 if items[iid]["type"] == "multi":
@@ -182,11 +179,11 @@ def pagina_painel():
                 if "groups" in rq:
                     dd = dd[dd[g].isin(rq["groups"])]
                 dd = dd.assign(grupo=dd[g].map(lambda v: rotulo(g, v)))
-                st.plotly_chart(px.box(dd, x="grupo", y=rq["y"], points="all"), width="stretch")
+                st.plotly_chart(px.box(dd, x="grupo", y=rq["y"], points="all", labels={"grupo": "Grupo", rq["y"]: q["constructs"][rq["y"]]["label"]}), width="stretch")
             else:
                 sc = an.add_scores(filtrado, q)
                 dd = sc.assign(frequencia=an.ordinal_codes(q, rq["x"], sc[rq["x"]]))
-                st.plotly_chart(px.box(dd, x="frequencia", y=rq["y"], points="all"), width="stretch")
+                st.plotly_chart(px.box(dd, x="frequencia", y=rq["y"], points="all", labels={"frequencia": "Frequência", rq["y"]: q["constructs"][rq["y"]]["label"]}), width="stretch")
 
     with t4:
         linhas = []
@@ -246,30 +243,98 @@ def preparar_slides():
     return slides, offline, sint
 
 
+# so na pagina Apresentacao: sobe o conteudo para o slide caber na tela projetada
+CSS_APRESENTACAO = """<style>
+.block-container{padding-top:2.6rem !important;padding-bottom:1rem !important}
+header[data-testid="stHeader"]{background:transparent;height:2.5rem}
+.sl-titulo{font-size:2.7rem;font-weight:700;line-height:1.2;padding:1.6rem 0 2rem}
+.sl-titulo.longo{font-size:2rem;padding:.8rem 0 1rem}
+.sl-texto{font-size:1.5rem;line-height:1.5;padding-bottom:1.2rem}
+.sl-bloco{border-top:4px solid #3b82c4;padding-top:.7rem;margin-bottom:1.1rem}
+.sl-bloco b{display:block;font-size:1.6rem;margin-bottom:.4rem}
+.sl-bloco span{font-size:1.4rem;line-height:1.5}
+.sl-cartao{text-align:center;border:2px solid #8886;border-radius:18px;padding:3rem 1rem;margin-bottom:2rem}
+.sl-cartao b{display:block;font-size:7rem;line-height:1.05}
+.sl-cartao span{font-size:1.7rem}
+.sl-lista li{font-size:1.55rem;line-height:1.45;margin-bottom:1.1rem}
+</style>"""
+
+
 def _mover_slide(passo: int):
     st.session_state["slide"] += passo
+
+
+def _capa(sl: dict):
+    """Capa (e encerramento) centralizada e arejada."""
+    st.markdown(f"<div style='text-align:center;padding:4rem 0 2rem'>"
+                f"<div style='font-size:3rem;font-weight:700;line-height:1.25'>{sl['titulo']}</div>"
+                f"<div style='font-size:1.45rem;opacity:.75;margin-top:1.2rem'>{sl['texto']}</div></div>", unsafe_allow_html=True)
+    if sl.get("imagem"):
+        _, meio, _ = st.columns([1, 2, 1])
+        meio.image(sl["imagem"], width="stretch")
+    if sl.get("integrantes"):
+        st.markdown(f"<p style='text-align:center;font-size:1.45rem;padding-top:3rem'>{' &nbsp;·&nbsp; '.join(sl['integrantes'])}</p>",
+                    unsafe_allow_html=True)
+
+
+def _bloco(alvo, titulo: str, texto: str):
+    alvo.markdown(f"<div class='sl-bloco'><b>{titulo}</b><span>{texto}</span></div>", unsafe_allow_html=True)
+
+
+def _grafico(alvo, sl: dict):
+    # copia: os slides ficam em cache e o HTML offline usa outras medidas
+    fig = go.Figure(sl["fig"]).update_layout(height=sl.get("altura", 440), font_size=17)
+    alvo.plotly_chart(fig, width="stretch")
 
 
 @st.fragment
 def _slide_atual(slides: list[dict]):
     i = max(0, min(st.session_state.setdefault("slide", 0), len(slides) - 1))
     st.session_state["slide"] = i
-    c1, c2, c3 = st.columns([1, 6, 1])
+    c1, c2, c3 = st.columns([1, 6, 1], vertical_alignment="center")
     c1.button("← Anterior", disabled=i == 0, on_click=_mover_slide, args=(-1,))
     c3.button("Próximo →", disabled=i == len(slides) - 1, on_click=_mover_slide, args=(1,))
     c2.progress((i + 1) / len(slides), text=f"Slide {i + 1} de {len(slides)}")
     sl = slides[i]
-    st.header(sl["titulo"])
-    if sl.get("texto"):
-        st.markdown(f"<p style='font-size:1.25rem'>{sl['texto']}</p>", unsafe_allow_html=True)
-    for item in sl.get("lista", []):
-        st.markdown(f"- {item}")
-    if sl.get("fig") is not None:
-        st.plotly_chart(sl["fig"], width="stretch")
+    if sl.get("capa"):
+        _capa(sl)
+        return
+    longo = " longo" if len(sl["titulo"]) > 50 else ""
+    st.markdown(f"<div class='sl-titulo{longo}'>{sl['titulo']}</div>", unsafe_allow_html=True)
+    blocos = sl.get("blocos", [])
+    if sl.get("lado"):  # texto a esquerda, grafico a direita
+        esquerda, direita = st.columns([2, 3], gap="large")
+        for titulo, texto in blocos:
+            _bloco(esquerda, titulo, texto)
+        if sl.get("ajuda"):
+            direita.markdown(f"<div style='font-size:1.15rem;line-height:1.45;border:2px solid #3b82c4;border-radius:12px;"
+                             f"padding:.7rem 1rem'>{sl['ajuda']}</div>", unsafe_allow_html=True)
+        if sl.get("fig") is not None:
+            _grafico(direita, sl)
+    else:
+        if sl.get("cartoes"):
+            for coluna, (valor, nome) in zip(st.columns(len(sl["cartoes"]), gap="large"), sl["cartoes"]):
+                coluna.markdown(f"<div class='sl-cartao'><b>{valor}</b><span>{nome}</span></div>", unsafe_allow_html=True)
+        if sl.get("imagem"):
+            _, meio, _ = st.columns([1, 3, 1])
+            meio.image(sl["imagem"], width="stretch")
+        if sl.get("texto"):
+            st.markdown(f"<div class='sl-texto'>{sl['texto']}</div>", unsafe_allow_html=True)
+        por_linha = 4 if len(blocos) == 4 else 3
+        for ini in range(0, len(blocos), por_linha):
+            linha = blocos[ini:ini + por_linha]
+            for coluna, (titulo, texto) in zip(st.columns(len(linha), gap="large"), linha):
+                _bloco(coluna, titulo, texto)
+        if sl.get("lista"):
+            st.markdown("<ul class='sl-lista'>" + "".join(f"<li>{x}</li>" for x in sl["lista"]) + "</ul>", unsafe_allow_html=True)
+        if sl.get("fig") is not None:
+            _grafico(st, sl)
+    if sl.get("nota"):
+        st.caption(sl["nota"])
 
 
 def pagina_apresentacao():
-    st.title("Apresentação")
+    st.markdown(CSS_APRESENTACAO, unsafe_allow_html=True)
     try:
         pronto = preparar_slides()
     except Exception as e:  # noqa: BLE001
@@ -282,8 +347,7 @@ def pagina_apresentacao():
     if sint:
         st.warning("DADOS SINTÉTICOS DE DESENVOLVIMENTO. Não representam coleta real.")
     _slide_atual(slides)
-    st.divider()
-    st.download_button("Baixar versão offline (HTML)", offline, "apresentacao_survey.html", "text/html",
+    st.sidebar.download_button("Baixar versão offline (HTML)", offline, "apresentacao_survey.html", "text/html",
                        help="Abre em qualquer navegador, sem internet e sem banco. Use as setas para navegar.")
 
 
@@ -334,7 +398,7 @@ def _monitor_corpo():
         st.subheader("Descartes")
         desc = todos[~todos["valida"]]
         if len(desc):
-            st.dataframe(desc["motivo"].value_counts().rename("respostas").to_frame())
+            st.dataframe(an.tabela_descartes(todos, q), hide_index=True)
         else:
             st.caption("Nenhuma resposta descartada.")
         du = monitor.duracao(todos, q["min_duration_seconds"])
