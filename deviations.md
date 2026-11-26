@@ -10,5 +10,6 @@ Registro de tudo que mudou entre o protocolo pré-registrado e a execução. Cad
 | 4 | 25/11/2026 | QP3 não testada: grupo "só gerar código" com n = 1 (contra 11). | Quase todos marcaram mais de um uso em Q9. Resultado inconclusivo. |
 | 5 | 25/11/2026 | Alfa de Cronbach da dependência = 0,598 (< 0,70). Construto mantido, com ressalva. | Nenhuma retirada de item melhora o alfa. |
 | 6 | 25/11/2026 | Codificação das respostas abertas (Q20) apenas preliminar. | A dupla codificação independente prevista ainda não foi feita. |
+| 7 | 18/11/2026 | Mensagem de divulgação diferente da padrão ("alguns segundos", "precisamos de 50 respostas"). | Redação informal; tempo real mediano 2,7 min. Sem efeito conhecido nos dados. |
 
 Novos desvios devem ser acrescentados aqui antes da análise final.

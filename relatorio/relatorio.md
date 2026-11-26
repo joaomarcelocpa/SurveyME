@@ -146,6 +146,7 @@ Remover qualquer item da dependência *reduz* o α (sem Q14: 0,52; sem Q15: 0,65
 | 4 | **QP3 não testada** | Grupo exclusivo “só gerar código” com n = 1. Resultado reportado como inconclusivo. |
 | 5 | **α da dependência = 0,598** (< 0,70) | Protocolo previa reportar análise com/sem item; nenhuma retirada melhora o α, então o construto é mantido com a ressalva. |
 | 6 | Codificação de Q20 **incompleta** | Só leitura preliminar; a dupla codificação independente ainda não foi feita. |
+| 7 | Mensagem de divulgação diferente da padrão (“alguns segundos”, “precisamos de 50 respostas”) | Redação informal; o tempo real mediano foi 2,7 min. Sem efeito conhecido nos dados. |
 
 Nenhuma mudança foi feita no instrumento, nos critérios de descarte ou nos testes depois do início da coleta (todas as 46 respostas são da versão 1.0.0 do formulário). O protocolo foi entregue e versionado antes da primeira resposta (últimas alterações do protocolo em 12/11/2026; primeira resposta em 16/11/2026).
 
@@ -166,6 +167,14 @@ Com 44 respostas válidas, não encontramos associação entre frequência de us
 ## 9. Evidências da coleta
 
 - Exportação bruta (CSV) com data e hora de cada resposta, gerada na aba “Exportação” do painel, sem dados pessoais.
-- Capturas datadas dos canais de divulgação (WhatsApp), com contatos ocultados. *(a anexar pelo grupo)*
-- Acesso ao painel do banco/formulário durante a apresentação.
+- Capturas datadas dos canais de divulgação, com nomes de terceiros ocultados.
+- Acesso ao painel e ao banco durante a apresentação (página “Evidências” do painel).
 - Histórico de commits do repositório comprovando a entrega do protocolo antes da coleta.
+
+**Divulgação.** Em 18/11/2026, às 19:07, um integrante publicou o convite em um grupo de estudantes de Engenharia de Software; em 19/11/2026, às 11:19, outro integrante repassou o link a um grupo de contatos, e uma pessoa respondeu às 11:50 que pediu a seus alunos que respondessem. Esses horários coincidem com as rajadas apontadas pelo monitoramento (18/11 a partir de 19:09 e 19/11 a partir de 11:50), o que as explica como compartilhamento em grupo, e não como automação.
+
+![Divulgação em grupo de WhatsApp, 18/11/2026, 19:07.](evidencias/divulgacao-18-11.jpg){width=45%}
+
+![Divulgação por mensagem repassada, 19/11/2026, 11:19.](evidencias/divulgacao-19-11.jpg)
+
+**Observação sobre a mensagem.** O texto usado em 18/11 diz que o formulário leva “apenas alguns segundos” e que o grupo precisa de “pelo menos 50 respostas”, enquanto o protocolo previa uma mensagem padrão com tempo de cerca de 5 minutos. O tempo real mediano foi de 2,7 min. É um desvio menor na redação da divulgação (item 7 dos desvios).
