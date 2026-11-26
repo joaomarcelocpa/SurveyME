@@ -28,6 +28,11 @@ items = an.item_map(q)
 PERFIL = ["Q3", "Q4", "Q5", "Q6", "Q8", "Q9", "Q19"]
 
 
+def _publico() -> bool:
+    """Versao hospedada: esconde a exportacao de respostas e o texto livre (Q20). Defina SURVEY_PUBLICO=1."""
+    return os.environ.get("SURVEY_PUBLICO", "").lower() in ("1", "true", "sim")
+
+
 def rotulo(iid: str, v) -> str:
     for o in items[iid].get("options", []):
         if o["value"] == v:
@@ -196,6 +201,9 @@ def pagina_painel():
         st.dataframe(pd.DataFrame(linhas), hide_index=True)
 
     with t5:
+        if _publico():
+            st.info("A exportação de respostas está desativada na versão publicada, por privacidade. Use o painel local.")
+            return
         raw = bruto.copy()
         raw["created_at"] = raw["created_at"].dt.strftime("%Y-%m-%d %H:%M:%S%z")
         cols = ["id", "created_at", "form_version", "consent"] + [i["id"] for i in q["items"]] + ["duration_s"]
@@ -393,7 +401,7 @@ def pagina_evidencias():
         height=280, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="respostas", xaxis_type="category"), width="stretch")
 
     st.subheader("Exportação bruta")
-    texto = st.checkbox("Incluir o texto livre (Q20)", value=False,
+    texto = False if _publico() else st.checkbox("Incluir o texto livre (Q20)", value=False,
                         help="Q20 é digitada pela pessoa e pode conter algo identificável. Revise antes de exibir ou anexar.")
     cols = ["id", "created_at", "form_version", "consent"] + [i["id"] for i in q["items"] if texto or i["id"] != "Q20"] + ["duration_s"]
     raw = bruto.copy()
@@ -403,6 +411,9 @@ def pagina_evidencias():
     st.write(f"{len(raw)} linhas, extraídas do banco em {datetime.now().strftime('%d/%m/%Y %H:%M')}.")
     st.code(f"SHA-256: {hashlib.sha256(dados).hexdigest()}", language=None)
     st.caption("O hash identifica este arquivo: gerado de novo com os mesmos dados, dá o mesmo valor.")
+    if _publico():
+        st.caption("Download e prévia das linhas desativados na versão publicada. A exportação com data e hora de cada resposta está no painel local.")
+        return
     st.download_button("Baixar CSV de evidência", dados, "evidencia_respostas.csv", "text/csv")
     st.dataframe(raw.head(10), hide_index=True)
     st.caption("Prévia das 10 primeiras linhas.")
