@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import os
 import sys
 from pathlib import Path
@@ -232,29 +233,30 @@ def _sintetico(bruto: pd.DataFrame) -> bool:
     return os.environ.get("SURVEY_TABLE") == "responses_dev" or "_dev" in bruto.columns or not _fonte_db()
 
 
-def pagina_apresentacao():
-    st.title("Apresentação")
-    try:
-        bruto = carregar()
-    except Exception as e:  # noqa: BLE001
-        st.error(str(e) if isinstance(e, ConfigError) else f"Não foi possível ler os dados: {type(e).__name__}")
-        return
+@st.cache_resource(ttl=600, show_spinner="Preparando os slides…")
+def preparar_slides():
+    """Calcula slides e HTML offline uma vez; trocar de slide so le o que esta pronto."""
+    bruto = carregar()
     if bruto.empty:
-        st.info("Ainda não há respostas.")
-        return
+        return None
     sint = _sintetico(bruto)
     slides = presentation.build_slides(bruto, q, sint)
-    if sint:
-        st.warning("DADOS SINTÉTICOS DE DESENVOLVIMENTO. Não representam coleta real.")
-    i = st.session_state.setdefault("slide", 0)
-    i = max(0, min(i, len(slides) - 1))
+    # build_html altera o layout das figuras, por isso recebe uma copia
+    offline = presentation.build_html(copy.deepcopy(slides), sint).encode("utf-8")
+    return slides, offline, sint
+
+
+def _mover_slide(passo: int):
+    st.session_state["slide"] += passo
+
+
+@st.fragment
+def _slide_atual(slides: list[dict]):
+    i = max(0, min(st.session_state.setdefault("slide", 0), len(slides) - 1))
+    st.session_state["slide"] = i
     c1, c2, c3 = st.columns([1, 6, 1])
-    if c1.button("← Anterior", disabled=i == 0):
-        st.session_state["slide"] = i - 1
-        st.rerun()
-    if c3.button("Próximo →", disabled=i == len(slides) - 1):
-        st.session_state["slide"] = i + 1
-        st.rerun()
+    c1.button("← Anterior", disabled=i == 0, on_click=_mover_slide, args=(-1,))
+    c3.button("Próximo →", disabled=i == len(slides) - 1, on_click=_mover_slide, args=(1,))
     c2.progress((i + 1) / len(slides), text=f"Slide {i + 1} de {len(slides)}")
     sl = slides[i]
     st.header(sl["titulo"])
@@ -264,9 +266,24 @@ def pagina_apresentacao():
         st.markdown(f"- {item}")
     if sl.get("fig") is not None:
         st.plotly_chart(sl["fig"], width="stretch")
+
+
+def pagina_apresentacao():
+    st.title("Apresentação")
+    try:
+        pronto = preparar_slides()
+    except Exception as e:  # noqa: BLE001
+        st.error(str(e) if isinstance(e, ConfigError) else f"Não foi possível ler os dados: {type(e).__name__}")
+        return
+    if pronto is None:
+        st.info("Ainda não há respostas.")
+        return
+    slides, offline, sint = pronto
+    if sint:
+        st.warning("DADOS SINTÉTICOS DE DESENVOLVIMENTO. Não representam coleta real.")
+    _slide_atual(slides)
     st.divider()
-    st.download_button("Baixar versão offline (HTML)", presentation.build_html(slides, sint).encode("utf-8"),
-                       "apresentacao_survey.html", "text/html",
+    st.download_button("Baixar versão offline (HTML)", offline, "apresentacao_survey.html", "text/html",
                        help="Abre em qualquer navegador, sem internet e sem banco. Use as setas para navegar.")
 
 
